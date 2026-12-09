@@ -1,27 +1,142 @@
 {
-  "model": "opus",
+  "effortLevel": "medium",
+  "enabledPlugins": {
+    "clangd-lsp@claude-plugins-official": true,
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "superpowers@claude-plugins-official": false
+  },
   "hooks": {
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "command": "/Users/macbookbala/.local/bin/orchard hook waiting",
+            "timeout": 5,
+            "type": "command"
+          }
+        ],
+        "matcher": "permission_prompt|elicitation_dialog"
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "command": "/Users/macbookbala/.local/bin/orchard hook waiting",
+            "timeout": 5,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "/Users/macbookbala/.local/bin/orchard hook working",
+            "timeout": 5,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "command": "/Users/macbookbala/.local/bin/orchard hook end",
+            "timeout": 5,
+            "type": "command"
+          }
+        ]
+      }
+    ],
     "SessionStart": [
       {
         "hooks": [
           {
-            "type": "command",
-            "command": "printf '%s' '{\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"The user has enabled caveman mode for every session. For all responses this session, invoke the anthropic-skills:caveman skill and communicate in caveman style (full intensity by default) while keeping full technical accuracy.\"}}'"
+            "command": "printf '%s' '{\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"The user has enabled caveman mode for every session. For all responses this session, invoke the anthropic-skills:caveman skill and communicate in caveman style (full intensity by default) while keeping full technical accuracy.\"}}'",
+            "type": "command"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "command": "/Users/macbookbala/.local/bin/orchard hook idle",
+            "timeout": 5,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "command": "/Users/macbookbala/.local/bin/orchard hook stop",
+            "timeout": 5,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "command": "/Users/macbookbala/.local/bin/orchard hook working",
+            "timeout": 5,
+            "type": "command"
           }
         ]
       }
     ]
   },
-  "enabledPlugins": {
-    "superpowers@claude-plugins-official": false,
-    "rust-analyzer-lsp@claude-plugins-official": true,
-    "clangd-lsp@claude-plugins-official": true
-  },
-  "effortLevel": "medium",
+  "model": "opus",
   "modelSettings": {
+    "claude-fable-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-1": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": 1000000,
+      "effortLevel": "high"
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-7": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-8": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5-5": {
+      "autoCompactWindow": 1000000,
+      "effortLevel": "medium"
+    },
+    "claude-sonnet-5": {
+      "autoCompactWindow": 1000000
+    },
     "claude-sonnet-5-5": {
+      "autoCompactWindow": 1000000,
       "effortLevel": "medium"
     }
   },
+  "permissions": {
+    "allow": [
+      "Bash(orchard list:*)",
+      "Bash(orchard spawn:*)",
+      "Bash(orchard send:*)",
+      "Bash(orchard report:*)"
+    ]
+  },
+  "skipWorkflowUsageWarning": true,
   "theme": "dark"
 }

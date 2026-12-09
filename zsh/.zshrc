@@ -14,7 +14,8 @@ export PATH="$(brew --prefix asdf)/libexec/bin:$PATH"
 export PATH="$HOME/.asdf/shims:$PATH"
 . ${ASDF_DATA_DIR:-$HOME/.asdf}/plugins/golang/set-env.zsh
 
-alias runback="uv run manage.py runserver 0.0.0.0:8000"
+# Export .env (in a subshell) and run only the local Django server with it.
+alias runback='(set -a && source ./.env && set +a && uv run manage.py runserver 0.0.0.0:8000)'
 alias rundtracker="uv run uvicorn main:app --reload --host 127.0.0.1 --port 8080"
 # Run ezplate from any working directory while using the installed Go toolchain.
 alias ezplate='env -u GOROOT -u GOPATH ASDF_GOLANG_VERSION=1.23.6 go -C /Users/macbookbala/desktop/personal/terminal-ezplate run .'
