@@ -15,6 +15,7 @@ macOS (Apple Silicon) developer environment. Configs live here, symlinked into p
 | `git/ignore` | `~/.config/git/ignore` |
 | `asdf/.tool-versions` | `~/.tool-versions` |
 | `tmux/.tmux.conf` | `~/.tmux.conf` |
+| `kitty/` | `~/.config/kitty` (whole directory) |
 | `opencode/opencode.jsonc` | `~/.config/opencode/opencode.jsonc` |
 | `opencode/package.json` | `~/.config/opencode/package.json` |
 | `claude/settings.json` | `~/.claude/settings.json` |
