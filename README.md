@@ -125,7 +125,7 @@ mouse support. Run `btop`. Unrelated to tmux, just lives in a pane a lot.
 
 ### Neovim
 Installed via brew. Config tracked here in `nvim/`, symlinked to `~/.config/nvim`.
-lazy.nvim + telescope + gitsigns + nvim-tree + conform/Prettier + rose-pine,
+lazy.nvim + telescope + gitsigns + nvim-tree + conform/Prettier + kanagawa (default colorscheme; rose-pine kept, lazy),
 leader `,`.
 
 LSP — `nvim/lua/plugins/lsp.lua`: mason installs the servers, `mason-lspconfig`
